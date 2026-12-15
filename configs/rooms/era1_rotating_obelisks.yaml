@@ -1,0 +1,54 @@
+id: era1_rotating_obelisks
+name: The Rotating Obelisks
+era: 1
+kind: room
+theme: sandstone
+algorithm: BFS
+setpiece: obelisk_ring
+description: >-
+  Four obelisks stand around a raised dais. The dais is a step up, so the beam runs at two
+  heights and the shadow has to find its way round them.
+objective: >-
+  Wake both scarabs, then let one unbroken shadow path reach the door.
+map: |
+  ###########
+  #.........#
+  #.........#
+  #..x...x..#
+  #.........#
+  #.........#
+  #.........#
+  #..x...x..#
+  #.........#
+  #.........#
+  ###########
+height: |
+  00000000000
+  00000000000
+  00000000000
+  00000000000
+  00001110000
+  00001110000
+  00001110000
+  00000000000
+  00000000000
+  00000000000
+  00000000000
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [4, 5], orientation: 0}
+  - {id: M2, cell: [4, 8], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 5]}
+  - {id: S2, cell: [4, 1]}
+shadow_origin: [5, 5]
+exit: [8, 2]
+spawn: [7, 2]
+spawn_facing: south
+required_symbols: 2
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 12.7

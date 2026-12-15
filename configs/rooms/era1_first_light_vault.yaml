@@ -1,0 +1,54 @@
+id: era1_first_light_vault
+name: The First Light Vault
+era: 1
+kind: room
+theme: sandstone
+algorithm: BFS
+setpiece: vault
+description: >-
+  The vault climbs away from you in two broad steps to the door at the top. The light sits
+  at the low end, so the beam has to climb with the floor.
+objective: >-
+  Light both scarabs, then let one unbroken shadow path reach the door.
+map: |
+  ###########
+  ##.......##
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  ##.......##
+  ###########
+height: |
+  00000000000
+  00222222200
+  02222222220
+  01111111110
+  01111111110
+  00000000000
+  00000000000
+  00000000000
+  00000000000
+  00000000000
+  00000000000
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [8, 5], orientation: 0}
+  - {id: M2, cell: [8, 6], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 5]}
+  - {id: S2, cell: [7, 6]}
+shadow_origin: [5, 8]
+exit: [5, 1]
+spawn: [5, 5]
+spawn_facing: north
+required_symbols: 2
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 7.9

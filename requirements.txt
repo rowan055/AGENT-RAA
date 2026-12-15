@@ -1,0 +1,9 @@
+panda3d==1.10.16
+numpy
+PyYAML
+Pillow
+
+# Optional, not required: owlready2 adds the HermiT OWL reasoner, but it is published
+# as source only and HermiT needs Java. The game runs and shows the full ontology
+# panel without it, using its built-in rule engine (see ontology/rule_engine.py).
+# owlready2

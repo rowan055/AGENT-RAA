@@ -1,0 +1,52 @@
+eras:
+  - id: 1
+    name: Awakening of the Agent
+    hall: era1_awakening_hall
+    algorithm: BFS
+    difficulty: beginner
+    difficulty_label: Introductory
+    theme: sandstone
+    tagline: The temple teaches the rule of light and shadow.
+    description: >-
+      Sandstone, warm daylight and a simple axial plan. One idea at a time, then
+      the ideas combined.
+    rooms:
+      - era1_sunken_entrance
+      - era1_rotating_obelisks
+      - era1_sun_clock_chamber
+      - era1_guardian_statues
+      - era1_first_light_vault
+  - id: 2
+    name: The Lost Geometry
+    hall: era2_geometry_atrium
+    algorithm: A*
+    difficulty: intermediate
+    difficulty_label: Intermediate
+    theme: marble
+    tagline: The plan breaks the axis and the puzzle becomes relationships.
+    description: >-
+      Cooler stone and geometric precision. Mirrors that must be repositioned,
+      reflection chains, and rooms that read as a diagram.
+    rooms:
+      - era2_hexagonal_chamber
+      - era2_floating_platforms
+      - era2_infinite_mirrors_hall
+      - era2_suspended_garden
+      - era2_celestial_map
+  - id: 3
+    name: The Pharaoh Protocol
+    hall: era3_royal_nexus
+    algorithm: A*
+    difficulty: advanced
+    difficulty_label: Advanced
+    theme: basalt
+    tagline: The temple stops being a place and becomes a mechanism.
+    description: >-
+      Dark basalt, low ambient light, high contrast. Symbols gate one another and
+      the solutions are the longest in the game.
+    rooms:
+      - era3_black_obsidian_chamber
+      - era3_hall_of_colossal_faces
+      - era3_mechanical_sanctum
+      - era3_eternal_flame_chamber
+      - era3_pharaohs_secret

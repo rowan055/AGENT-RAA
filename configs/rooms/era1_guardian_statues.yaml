@@ -1,0 +1,50 @@
+id: era1_guardian_statues
+name: The Guardian Statues
+era: 1
+kind: room
+theme: sandstone
+algorithm: BFS
+setpiece: colossi
+description: >-
+  Six colossi face each other across a processional way, with the side aisles a step above
+  the centre. The beam crosses the aisle and comes down again.
+objective: >-
+  Light both scarabs, then let one unbroken shadow path reach the door.
+map: |
+  ###############
+  #.............#
+  #..x...x...x..#
+  #.............#
+  #.............#
+  #.............#
+  #..x...x...x..#
+  #.............#
+  ###############
+height: |
+  000000000000000
+  011111111111110
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  000000000000000
+  011111111111110
+  000000000000000
+light:
+  cell: [0, 4]
+  direction: east
+mirrors:
+  - {id: M1, cell: [12, 4], orientation: 0}
+  - {id: M2, cell: [12, 7], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 4]}
+  - {id: S2, cell: [12, 1]}
+shadow_origin: [13, 2]
+exit: [1, 6]
+spawn: [7, 3]
+spawn_facing: west
+required_symbols: 2
+camera:
+  yaw: 270.0
+  pitch: 30.0
+  distance: 12.7

@@ -1,0 +1,37 @@
+id: era3_royal_nexus
+name: The Royal Nexus
+era: 3
+kind: hall
+theme: basalt
+algorithm: BFS
+description: >-
+  Dark basalt and low ambient light. Colossal faces stand in the hall like
+  columns, and the five thresholds sit behind them in deep shadow.
+objective: Five doors, five rooms. Walk to a door and press E to enter.
+map: |
+  #################
+  #...............#
+  #...............#
+  #..x.........x..#
+  #...............#
+  #....x.....x....#
+  #...............#
+  #......x.x......#
+  #...............#
+  #..x.........x..#
+  #...............#
+  #...............#
+  #################
+light:
+  cell: [0, 6]
+  direction: east
+shadow_origin: [1, 1]
+exit: [8, 6]
+spawn: [8, 5]
+spawn_facing: north
+doors:
+  - {room: era3_black_obsidian_chamber, cell: [2, 11], facing: north}
+  - {room: era3_hall_of_colossal_faces, cell: [5, 11], facing: north}
+  - {room: era3_mechanical_sanctum, cell: [8, 11], facing: north}
+  - {room: era3_eternal_flame_chamber, cell: [11, 11], facing: north}
+  - {room: era3_pharaohs_secret, cell: [14, 11], facing: north}

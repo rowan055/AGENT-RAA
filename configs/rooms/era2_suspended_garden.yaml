@@ -1,0 +1,56 @@
+id: era2_suspended_garden
+name: The Suspended Garden
+era: 2
+kind: room
+theme: marble
+algorithm: A*
+setpiece: garden
+description: >-
+  Three terraces step down into a planted hollow. The light sits on the top terrace and
+  the shadow has to walk the steps to reach the door.
+objective: >-
+  Light all three scarabs, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  #...........#
+  #...........#
+  #.x.........#
+  #...........#
+  #...........#
+  #...........#
+  #.........x.#
+  #...........#
+  #...........#
+  #############
+height: |
+  0000000000000
+  0222222222220
+  0111111111110
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0111111111110
+  0222222222220
+  0000000000000
+light:
+  cell: [0, 1]
+  direction: east
+mirrors:
+  - {id: M1, cell: [6, 1], orientation: 0}
+  - {id: M2, cell: [6, 4], orientation: 0}
+  - {id: M3, cell: [9, 4], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 1]}
+  - {id: S2, cell: [5, 1]}
+  - {id: S3, cell: [9, 3]}
+shadow_origin: [1, 9]
+exit: [11, 1]
+spawn: [6, 5]
+spawn_facing: north
+required_symbols: 3
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 10.2

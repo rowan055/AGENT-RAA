@@ -1,0 +1,48 @@
+# Sound registry. Every event the game can raise, and the file that should play.
+#
+# The game ships with original ambient loops and sound effects.
+version: 1
+channels:
+  music:
+    gain: 1.0
+  sfx:
+    gain: 1.0
+events:
+  menu_ambience:
+    file: assets/audio/menu_ambience.wav
+    channel: music
+    loop: true
+    gain: 0.65
+  temple_ambience:
+    file: assets/audio/temple_ambience.wav
+    channel: music
+    loop: true
+    gain: 0.7
+  player_step:
+    file: assets/audio/player_step.wav
+    channel: sfx
+    gain: 0.3
+  object_interaction:
+    file: assets/audio/object_interaction.wav
+    channel: sfx
+    gain: 0.6
+  mirror_rotation:
+    file: assets/audio/mirror_rotation.wav
+    channel: sfx
+    gain: 0.55
+  symbol_activation:
+    file: assets/audio/symbol_activation.wav
+    channel: sfx
+    gain: 0.7
+  puzzle_success:
+    file: assets/audio/puzzle_success.wav
+    channel: sfx
+    gain: 0.8
+  airis_feedback:
+    file: assets/audio/airis_feedback.wav
+    channel: sfx
+    gain: 0.6
+  era_completion:
+    file: assets/audio/era_completion.wav
+    channel: music
+    gain: 0.8

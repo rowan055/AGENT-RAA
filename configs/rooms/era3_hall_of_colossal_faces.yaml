@@ -1,0 +1,56 @@
+id: era3_hall_of_colossal_faces
+name: The Hall of Colossal Faces
+era: 3
+kind: room
+theme: basalt
+algorithm: A*
+setpiece: colossal_faces
+description: >-
+  Faces a hundred cubits high watch the processional axis. The seals answer the light, and
+  the light has to be walked past every one of them.
+objective: >-
+  Wake all three seals, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  ##.........##
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  ##.........##
+  #############
+height: |
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [4, 5], orientation: 0}
+  - {id: M2, cell: [4, 7], orientation: 0}
+  - {id: M3, cell: [5, 7], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 5]}
+  - {id: S2, cell: [4, 6]}
+  - {id: S3, cell: [4, 9]}
+shadow_origin: [6, 9]
+exit: [6, 1]
+spawn: [6, 4]
+spawn_facing: north
+required_symbols: 3
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 10.2

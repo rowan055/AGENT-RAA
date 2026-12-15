@@ -1,0 +1,42 @@
+id: era3_black_obsidian_chamber
+name: The Black Obsidian Chamber
+era: 3
+kind: room
+theme: basalt
+algorithm: A*
+description: >-
+  Low light: the beam is short and the shadow is the readable element. The second
+  scarab refuses to wake until the first one has.
+objective: Wake all three scarabs in order, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  #...........#
+  #...........#
+  #..x.....x..#
+  #...........#
+  #...........#
+  #...........#
+  #..x.....x..#
+  #...........#
+  #...........#
+  #############
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [7, 5], orientation: 3}
+  - {id: M2, cell: [7, 8], orientation: 3}
+  - {id: M3, cell: [7, 2], orientation: 0}
+symbols:
+  - {id: S1, cell: [10, 8]}
+  - {id: S2, cell: [10, 2], requires: S1}
+  - {id: S3, cell: [2, 2]}
+shadow_origin: [1, 1]
+exit: [11, 1]
+spawn: [6, 5]
+spawn_facing: east
+required_symbols: 3
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 10.2

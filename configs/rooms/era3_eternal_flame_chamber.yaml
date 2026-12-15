@@ -1,0 +1,60 @@
+id: era3_eternal_flame_chamber
+name: The Eternal Flame Chamber
+era: 3
+kind: room
+theme: basalt
+algorithm: A*
+setpiece: flame_pit
+description: >-
+  The floor steps down to a fire that has burned since the first dynasty. Everything else
+  in the room stands one step above it.
+objective: >-
+  Wake all three seals, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  ###.......###
+  ###.......###
+  #...........#
+  #...........#
+  #....xxx....#
+  #....x.x....#
+  #....xxx....#
+  #...........#
+  #...........#
+  ###.......###
+  ###.......###
+  #############
+height: |
+  0000000000000
+  0001111111000
+  0001111111000
+  0111111111110
+  0111000001110
+  0111000001110
+  0111000001110
+  0111000001110
+  0111000001110
+  0111111111110
+  0001111111000
+  0001111111000
+  0000000000000
+light:
+  cell: [0, 6]
+  direction: east
+mirrors:
+  - {id: M1, cell: [4, 6], orientation: 0}
+  - {id: M2, cell: [6, 8], orientation: 0}
+  - {id: M3, cell: [7, 9], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 6]}
+  - {id: S2, cell: [4, 1]}
+  - {id: S3, cell: [4, 5]}
+shadow_origin: [6, 11]
+exit: [6, 1]
+spawn: [3, 4]
+spawn_facing: north
+required_symbols: 3
+camera:
+  yaw: 90.0
+  pitch: 28.0
+  distance: 3.35

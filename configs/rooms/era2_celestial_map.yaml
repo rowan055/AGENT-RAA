@@ -1,0 +1,61 @@
+id: era2_celestial_map
+name: The Celestial Map
+era: 2
+kind: room
+theme: marble
+algorithm: A*
+setpiece: star_map
+description: >-
+  The floor is a map of the sky cut into three rings, the middle sunk. The beam steps down
+  the rings; the shadow climbs back up them.
+objective: >-
+  Light all three scarabs, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  ###.......###
+  ###.......###
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  #...........#
+  ###.......###
+  ###.......###
+  #############
+height: |
+  0000000000000
+  0002222222000
+  0002222222000
+  0221111111220
+  0221111111220
+  0221100011220
+  0221100011220
+  0221100011220
+  0221111111220
+  0221111111220
+  0002222222000
+  0002222222000
+  0000000000000
+light:
+  cell: [0, 6]
+  direction: east
+mirrors:
+  - {id: M1, cell: [9, 6], orientation: 0}
+  - {id: M2, cell: [9, 7], orientation: 0}
+  - {id: M3, cell: [10, 4], orientation: 0}
+  - {id: M4, cell: [11, 5], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 6]}
+  - {id: S2, cell: [4, 7]}
+  - {id: S3, cell: [8, 7]}
+shadow_origin: [6, 10]
+exit: [6, 1]
+spawn: [6, 6]
+spawn_facing: north
+required_symbols: 3
+camera:
+  yaw: 0.0
+  pitch: 30.0
+  distance: 10.2

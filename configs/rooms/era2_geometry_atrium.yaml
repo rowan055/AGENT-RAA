@@ -1,0 +1,37 @@
+id: era2_geometry_atrium
+name: The Geometry Atrium
+era: 2
+kind: hall
+theme: marble
+algorithm: BFS
+description: >-
+  Cooler stone and geometric precision. The plan breaks the single axis and
+  the five doors sit on faces the player has to walk around the hall to reach.
+objective: Five doors, five rooms. Walk to a door and press E to enter.
+map: |
+  #################
+  #...............#
+  #...............#
+  #..x.........x..#
+  #...............#
+  #...............#
+  #.....x...x.....#
+  #...............#
+  #.....x...x.....#
+  #..x.........x..#
+  #...............#
+  #...............#
+  #################
+light:
+  cell: [8, 0]
+  direction: north
+shadow_origin: [1, 1]
+exit: [8, 6]
+spawn: [8, 5]
+spawn_facing: north
+doors:
+  - {room: era2_hexagonal_chamber, cell: [2, 11], facing: north}
+  - {room: era2_floating_platforms, cell: [5, 11], facing: north}
+  - {room: era2_infinite_mirrors_hall, cell: [8, 11], facing: north}
+  - {room: era2_suspended_garden, cell: [11, 11], facing: north}
+  - {room: era2_celestial_map, cell: [14, 11], facing: north}

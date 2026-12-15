@@ -1,0 +1,57 @@
+id: era3_mechanical_sanctum
+name: The Mechanical Sanctum
+era: 3
+kind: room
+theme: basalt
+algorithm: A*
+setpiece: machinery
+description: >-
+  The floor of the sanctum is a machine: plates at two heights, shafts between them, and
+  gear wheels turning in the walls.
+objective: >-
+  Wake all three seals, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  #...........#
+  #...........#
+  #...x...x...#
+  #...........#
+  #...........#
+  #...........#
+  #...x...x...#
+  #...........#
+  #...........#
+  #############
+height: |
+  0000000000000
+  0100110011000
+  0001100110010
+  0011001100110
+  0110011001100
+  0100110011000
+  0001100110010
+  0011001100110
+  0110011001100
+  0100110011000
+  0000000000000
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [8, 5], orientation: 0}
+  - {id: M2, cell: [8, 8], orientation: 0}
+  - {id: M3, cell: [9, 4], orientation: 0}
+  - {id: M4, cell: [9, 8], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 5]}
+  - {id: S2, cell: [5, 5]}
+  - {id: S3, cell: [8, 4]}
+shadow_origin: [2, 8]
+exit: [10, 2]
+spawn: [6, 5]
+spawn_facing: north
+required_symbols: 3
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 10.2

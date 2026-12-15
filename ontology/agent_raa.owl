@@ -1,0 +1,1509 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://agent-raa.local/ontology.owl"
+         xmlns="http://agent-raa.local/ontology.owl#">
+
+<owl:Ontology rdf:about="http://agent-raa.local/ontology.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasRoom">
+  <rdfs:domain rdf:resource="#Game"/>
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#Room"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#containsObject">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#GameObject"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasPuzzle">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#Puzzle"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesAlgorithm">
+  <rdfs:domain rdf:resource="#Puzzle"/>
+  <rdfs:range rdf:resource="#SearchAlgorithm"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSymbol">
+  <rdfs:domain rdf:resource="#Puzzle"/>
+  <rdfs:range rdf:resource="#Symbol"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#assistedBy">
+  <rdfs:domain rdf:resource="#Game"/>
+  <rdfs:domain rdf:resource="#Puzzle"/>
+  <rdfs:range rdf:resource="#Agent"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#leadsTo">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#Room"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasExit">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#ExitDoor"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDifficulty">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:domain rdf:resource="#Level"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasMirrorCount">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:domain rdf:resource="#Puzzle"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasSymbolCount">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:domain rdf:resource="#Puzzle"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasEstimatedStateSpace">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#Puzzle"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasRoomTheme">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isUnlocked">
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  <rdfs:domain rdf:resource="#Level"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Game">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Level">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Beginner">
+  <rdfs:subClassOf rdf:resource="#Level"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Intermediate">
+  <rdfs:subClassOf rdf:resource="#Level"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Advanced">
+  <rdfs:subClassOf rdf:resource="#Level"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Room">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PuzzleRoom">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MainHall">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SecretRoom">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Puzzle">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LightPuzzle">
+  <rdfs:subClassOf rdf:resource="#Puzzle"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ShadowPathPuzzle">
+  <rdfs:subClassOf rdf:resource="#Puzzle"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ComplexPuzzle">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Puzzle"/>
+        <owl:Restriction>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+          <owl:onProperty rdf:resource="#hasMirrorCount"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+          <owl:onProperty rdf:resource="#hasSymbolCount"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:someValuesFrom rdf:resource="#AStar"/>
+          <owl:onProperty rdf:resource="#usesAlgorithm"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Puzzle"/>
+</owl:Class>
+
+<owl:Class rdf:about="#GameObject">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Mirror">
+  <rdfs:subClassOf rdf:resource="#GameObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LightSource">
+  <rdfs:subClassOf rdf:resource="#GameObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Pillar">
+  <rdfs:subClassOf rdf:resource="#GameObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Symbol">
+  <rdfs:subClassOf rdf:resource="#GameObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExitDoor">
+  <rdfs:subClassOf rdf:resource="#GameObject"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SearchAlgorithm">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BFS">
+  <rdfs:subClassOf rdf:resource="#SearchAlgorithm"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AStar">
+  <rdfs:subClassOf rdf:resource="#SearchAlgorithm"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DFS">
+  <rdfs:subClassOf rdf:resource="#SearchAlgorithm"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Greedy">
+  <rdfs:subClassOf rdf:resource="#SearchAlgorithm"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Agent">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AIRIS">
+  <rdfs:subClassOf rdf:resource="#Agent"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#AgentRAA">
+  <rdf:type rdf:resource="#Game"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <hasRoom rdf:resource="#era1_awakening_hall"/>
+  <hasRoom rdf:resource="#era2_geometry_atrium"/>
+  <hasRoom rdf:resource="#era3_royal_nexus"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AIRIS_agent">
+  <rdf:type rdf:resource="#AIRIS"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#alg_BFS">
+  <rdf:type rdf:resource="#BFS"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#alg_AStar">
+  <rdf:type rdf:resource="#AStar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#alg_DFS">
+  <rdf:type rdf:resource="#DFS"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#alg_Greedy">
+  <rdf:type rdf:resource="#Greedy"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Era1_Level">
+  <rdf:type rdf:resource="#Beginner"/>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Introductory</hasDifficulty>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Era2_Level">
+  <rdf:type rdf:resource="#Intermediate"/>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intermediate</hasDifficulty>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Era3_Level">
+  <rdf:type rdf:resource="#Advanced"/>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Advanced</hasDifficulty>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_awakening_hall">
+  <rdf:type rdf:resource="#MainHall"/>
+  <hasRoom rdf:resource="#era1_sunken_entrance"/>
+  <leadsTo rdf:resource="#era1_sunken_entrance"/>
+  <hasRoom rdf:resource="#era1_rotating_obelisks"/>
+  <leadsTo rdf:resource="#era1_rotating_obelisks"/>
+  <hasRoom rdf:resource="#era1_sun_clock_chamber"/>
+  <leadsTo rdf:resource="#era1_sun_clock_chamber"/>
+  <hasRoom rdf:resource="#era1_guardian_statues"/>
+  <leadsTo rdf:resource="#era1_guardian_statues"/>
+  <hasRoom rdf:resource="#era1_first_light_vault"/>
+  <leadsTo rdf:resource="#era1_first_light_vault"/>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beginner</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sandstone</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era1_sunken_entrance_puzzle"/>
+  <containsObject rdf:resource="#era1_sunken_entrance_exit"/>
+  <hasExit rdf:resource="#era1_sunken_entrance_exit"/>
+  <containsObject rdf:resource="#era1_sunken_entrance_light"/>
+  <containsObject rdf:resource="#era1_sunken_entrance_M1"/>
+  <containsObject rdf:resource="#era1_sunken_entrance_M2"/>
+  <containsObject rdf:resource="#era1_sunken_entrance_S1"/>
+  <containsObject rdf:resource="#era1_sunken_entrance_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beginner</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sandstone</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_BFS"/>
+  <hasSymbol rdf:resource="#era1_sunken_entrance_S1"/>
+  <hasSymbol rdf:resource="#era1_sunken_entrance_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sunken_entrance_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era1_rotating_obelisks_puzzle"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_exit"/>
+  <hasExit rdf:resource="#era1_rotating_obelisks_exit"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_light"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_M1"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_M2"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_pillar_3_3"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_pillar_3_7"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_pillar_7_3"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_pillar_7_7"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_S1"/>
+  <containsObject rdf:resource="#era1_rotating_obelisks_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beginner</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sandstone</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_BFS"/>
+  <hasSymbol rdf:resource="#era1_rotating_obelisks_S1"/>
+  <hasSymbol rdf:resource="#era1_rotating_obelisks_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_pillar_3_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_pillar_3_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_pillar_7_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_pillar_7_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_rotating_obelisks_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era1_sun_clock_chamber_puzzle"/>
+  <containsObject rdf:resource="#era1_sun_clock_chamber_exit"/>
+  <hasExit rdf:resource="#era1_sun_clock_chamber_exit"/>
+  <containsObject rdf:resource="#era1_sun_clock_chamber_light"/>
+  <containsObject rdf:resource="#era1_sun_clock_chamber_M1"/>
+  <containsObject rdf:resource="#era1_sun_clock_chamber_M2"/>
+  <containsObject rdf:resource="#era1_sun_clock_chamber_S1"/>
+  <containsObject rdf:resource="#era1_sun_clock_chamber_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beginner</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sandstone</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_BFS"/>
+  <hasSymbol rdf:resource="#era1_sun_clock_chamber_S1"/>
+  <hasSymbol rdf:resource="#era1_sun_clock_chamber_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_sun_clock_chamber_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era1_guardian_statues_puzzle"/>
+  <containsObject rdf:resource="#era1_guardian_statues_exit"/>
+  <hasExit rdf:resource="#era1_guardian_statues_exit"/>
+  <containsObject rdf:resource="#era1_guardian_statues_light"/>
+  <containsObject rdf:resource="#era1_guardian_statues_M1"/>
+  <containsObject rdf:resource="#era1_guardian_statues_M2"/>
+  <containsObject rdf:resource="#era1_guardian_statues_pillar_3_2"/>
+  <containsObject rdf:resource="#era1_guardian_statues_pillar_3_6"/>
+  <containsObject rdf:resource="#era1_guardian_statues_pillar_7_2"/>
+  <containsObject rdf:resource="#era1_guardian_statues_pillar_7_6"/>
+  <containsObject rdf:resource="#era1_guardian_statues_pillar_11_2"/>
+  <containsObject rdf:resource="#era1_guardian_statues_pillar_11_6"/>
+  <containsObject rdf:resource="#era1_guardian_statues_S1"/>
+  <containsObject rdf:resource="#era1_guardian_statues_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beginner</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sandstone</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_BFS"/>
+  <hasSymbol rdf:resource="#era1_guardian_statues_S1"/>
+  <hasSymbol rdf:resource="#era1_guardian_statues_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_pillar_3_2">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_pillar_3_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_pillar_7_2">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_pillar_7_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_pillar_11_2">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_pillar_11_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_guardian_statues_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era1_first_light_vault_puzzle"/>
+  <containsObject rdf:resource="#era1_first_light_vault_exit"/>
+  <hasExit rdf:resource="#era1_first_light_vault_exit"/>
+  <containsObject rdf:resource="#era1_first_light_vault_light"/>
+  <containsObject rdf:resource="#era1_first_light_vault_M1"/>
+  <containsObject rdf:resource="#era1_first_light_vault_M2"/>
+  <containsObject rdf:resource="#era1_first_light_vault_S1"/>
+  <containsObject rdf:resource="#era1_first_light_vault_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">beginner</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sandstone</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_BFS"/>
+  <hasSymbol rdf:resource="#era1_first_light_vault_S1"/>
+  <hasSymbol rdf:resource="#era1_first_light_vault_S2"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">64</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era1_first_light_vault_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_geometry_atrium">
+  <rdf:type rdf:resource="#MainHall"/>
+  <hasRoom rdf:resource="#era2_hexagonal_chamber"/>
+  <leadsTo rdf:resource="#era2_hexagonal_chamber"/>
+  <hasRoom rdf:resource="#era2_floating_platforms"/>
+  <leadsTo rdf:resource="#era2_floating_platforms"/>
+  <hasRoom rdf:resource="#era2_infinite_mirrors_hall"/>
+  <leadsTo rdf:resource="#era2_infinite_mirrors_hall"/>
+  <hasRoom rdf:resource="#era2_suspended_garden"/>
+  <leadsTo rdf:resource="#era2_suspended_garden"/>
+  <hasRoom rdf:resource="#era2_celestial_map"/>
+  <leadsTo rdf:resource="#era2_celestial_map"/>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intermediate</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marble</hasRoomTheme>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era2_hexagonal_chamber_puzzle"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_exit"/>
+  <hasExit rdf:resource="#era2_hexagonal_chamber_exit"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_light"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_M1"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_M2"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_S1"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_S2"/>
+  <containsObject rdf:resource="#era2_hexagonal_chamber_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intermediate</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marble</hasRoomTheme>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era2_hexagonal_chamber_S1"/>
+  <hasSymbol rdf:resource="#era2_hexagonal_chamber_S2"/>
+  <hasSymbol rdf:resource="#era2_hexagonal_chamber_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">128</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_hexagonal_chamber_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era2_floating_platforms_puzzle"/>
+  <containsObject rdf:resource="#era2_floating_platforms_exit"/>
+  <hasExit rdf:resource="#era2_floating_platforms_exit"/>
+  <containsObject rdf:resource="#era2_floating_platforms_light"/>
+  <containsObject rdf:resource="#era2_floating_platforms_M1"/>
+  <containsObject rdf:resource="#era2_floating_platforms_M2"/>
+  <containsObject rdf:resource="#era2_floating_platforms_M3"/>
+  <containsObject rdf:resource="#era2_floating_platforms_S1"/>
+  <containsObject rdf:resource="#era2_floating_platforms_S2"/>
+  <containsObject rdf:resource="#era2_floating_platforms_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intermediate</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marble</hasRoomTheme>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era2_floating_platforms_S1"/>
+  <hasSymbol rdf:resource="#era2_floating_platforms_S2"/>
+  <hasSymbol rdf:resource="#era2_floating_platforms_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_floating_platforms_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era2_infinite_mirrors_hall_puzzle"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_exit"/>
+  <hasExit rdf:resource="#era2_infinite_mirrors_hall_exit"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_light"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_M1"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_M2"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_M3"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_pillar_4_2"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_pillar_4_4"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_pillar_8_2"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_pillar_8_4"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_pillar_12_2"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_pillar_12_4"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_S1"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_S2"/>
+  <containsObject rdf:resource="#era2_infinite_mirrors_hall_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intermediate</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marble</hasRoomTheme>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era2_infinite_mirrors_hall_S1"/>
+  <hasSymbol rdf:resource="#era2_infinite_mirrors_hall_S2"/>
+  <hasSymbol rdf:resource="#era2_infinite_mirrors_hall_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_pillar_4_2">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_pillar_4_4">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_pillar_8_2">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_pillar_8_4">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_pillar_12_2">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_pillar_12_4">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_infinite_mirrors_hall_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era2_suspended_garden_puzzle"/>
+  <containsObject rdf:resource="#era2_suspended_garden_exit"/>
+  <hasExit rdf:resource="#era2_suspended_garden_exit"/>
+  <containsObject rdf:resource="#era2_suspended_garden_light"/>
+  <containsObject rdf:resource="#era2_suspended_garden_M1"/>
+  <containsObject rdf:resource="#era2_suspended_garden_M2"/>
+  <containsObject rdf:resource="#era2_suspended_garden_M3"/>
+  <containsObject rdf:resource="#era2_suspended_garden_pillar_2_3"/>
+  <containsObject rdf:resource="#era2_suspended_garden_pillar_10_7"/>
+  <containsObject rdf:resource="#era2_suspended_garden_S1"/>
+  <containsObject rdf:resource="#era2_suspended_garden_S2"/>
+  <containsObject rdf:resource="#era2_suspended_garden_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intermediate</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marble</hasRoomTheme>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era2_suspended_garden_S1"/>
+  <hasSymbol rdf:resource="#era2_suspended_garden_S2"/>
+  <hasSymbol rdf:resource="#era2_suspended_garden_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_pillar_2_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_pillar_10_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_suspended_garden_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era2_celestial_map_puzzle"/>
+  <containsObject rdf:resource="#era2_celestial_map_exit"/>
+  <hasExit rdf:resource="#era2_celestial_map_exit"/>
+  <containsObject rdf:resource="#era2_celestial_map_light"/>
+  <containsObject rdf:resource="#era2_celestial_map_M1"/>
+  <containsObject rdf:resource="#era2_celestial_map_M2"/>
+  <containsObject rdf:resource="#era2_celestial_map_M3"/>
+  <containsObject rdf:resource="#era2_celestial_map_M4"/>
+  <containsObject rdf:resource="#era2_celestial_map_S1"/>
+  <containsObject rdf:resource="#era2_celestial_map_S2"/>
+  <containsObject rdf:resource="#era2_celestial_map_S3"/>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasMirrorCount>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">intermediate</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">marble</hasRoomTheme>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era2_celestial_map_S1"/>
+  <hasSymbol rdf:resource="#era2_celestial_map_S2"/>
+  <hasSymbol rdf:resource="#era2_celestial_map_S3"/>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasMirrorCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2048</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_M4">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era2_celestial_map_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_royal_nexus">
+  <rdf:type rdf:resource="#MainHall"/>
+  <hasRoom rdf:resource="#era3_black_obsidian_chamber"/>
+  <leadsTo rdf:resource="#era3_black_obsidian_chamber"/>
+  <hasRoom rdf:resource="#era3_hall_of_colossal_faces"/>
+  <leadsTo rdf:resource="#era3_hall_of_colossal_faces"/>
+  <hasRoom rdf:resource="#era3_mechanical_sanctum"/>
+  <leadsTo rdf:resource="#era3_mechanical_sanctum"/>
+  <hasRoom rdf:resource="#era3_eternal_flame_chamber"/>
+  <leadsTo rdf:resource="#era3_eternal_flame_chamber"/>
+  <hasRoom rdf:resource="#era3_pharaohs_secret"/>
+  <leadsTo rdf:resource="#era3_pharaohs_secret"/>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">advanced</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">basalt</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era3_black_obsidian_chamber_puzzle"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_exit"/>
+  <hasExit rdf:resource="#era3_black_obsidian_chamber_exit"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_light"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_M1"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_M2"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_M3"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_pillar_3_3"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_pillar_3_7"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_pillar_9_3"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_pillar_9_7"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_S1"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_S2"/>
+  <containsObject rdf:resource="#era3_black_obsidian_chamber_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">advanced</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">basalt</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era3_black_obsidian_chamber_S1"/>
+  <hasSymbol rdf:resource="#era3_black_obsidian_chamber_S2"/>
+  <hasSymbol rdf:resource="#era3_black_obsidian_chamber_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_pillar_3_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_pillar_3_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_pillar_9_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_pillar_9_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_black_obsidian_chamber_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era3_hall_of_colossal_faces_puzzle"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_exit"/>
+  <hasExit rdf:resource="#era3_hall_of_colossal_faces_exit"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_light"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_M1"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_M2"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_M3"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_S1"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_S2"/>
+  <containsObject rdf:resource="#era3_hall_of_colossal_faces_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">advanced</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">basalt</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era3_hall_of_colossal_faces_S1"/>
+  <hasSymbol rdf:resource="#era3_hall_of_colossal_faces_S2"/>
+  <hasSymbol rdf:resource="#era3_hall_of_colossal_faces_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_hall_of_colossal_faces_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era3_mechanical_sanctum_puzzle"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_exit"/>
+  <hasExit rdf:resource="#era3_mechanical_sanctum_exit"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_light"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_M1"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_M2"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_M3"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_M4"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_pillar_4_3"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_pillar_4_7"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_pillar_8_3"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_pillar_8_7"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_S1"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_S2"/>
+  <containsObject rdf:resource="#era3_mechanical_sanctum_S3"/>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasMirrorCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">advanced</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">basalt</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era3_mechanical_sanctum_S1"/>
+  <hasSymbol rdf:resource="#era3_mechanical_sanctum_S2"/>
+  <hasSymbol rdf:resource="#era3_mechanical_sanctum_S3"/>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasMirrorCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2048</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_M4">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_pillar_4_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_pillar_4_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_pillar_8_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_pillar_8_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_mechanical_sanctum_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era3_eternal_flame_chamber_puzzle"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_exit"/>
+  <hasExit rdf:resource="#era3_eternal_flame_chamber_exit"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_light"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_M1"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_M2"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_M3"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_5_5"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_5_6"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_5_7"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_6_5"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_6_7"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_7_5"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_7_6"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_pillar_7_7"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_S1"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_S2"/>
+  <containsObject rdf:resource="#era3_eternal_flame_chamber_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">advanced</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">basalt</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era3_eternal_flame_chamber_S1"/>
+  <hasSymbol rdf:resource="#era3_eternal_flame_chamber_S2"/>
+  <hasSymbol rdf:resource="#era3_eternal_flame_chamber_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_5_5">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_5_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_5_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_6_5">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_6_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_7_5">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_7_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_pillar_7_7">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_eternal_flame_chamber_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret">
+  <rdf:type rdf:resource="#PuzzleRoom"/>
+  <hasPuzzle rdf:resource="#era3_pharaohs_secret_puzzle"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_exit"/>
+  <hasExit rdf:resource="#era3_pharaohs_secret_exit"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_light"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_M1"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_M2"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_M3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_2_1"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_2_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_2_4"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_3_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_4_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_4_6"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_5_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_7_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_8_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_8_6"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_9_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_10_1"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_10_3"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_pillar_10_4"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_S1"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_S2"/>
+  <containsObject rdf:resource="#era3_pharaohs_secret_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasDifficulty rdf:datatype="http://www.w3.org/2001/XMLSchema#string">advanced</hasDifficulty>
+  <hasRoomTheme rdf:datatype="http://www.w3.org/2001/XMLSchema#string">basalt</hasRoomTheme>
+  <isUnlocked rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isUnlocked>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_puzzle">
+  <rdf:type rdf:resource="#Puzzle"/>
+  <rdf:type rdf:resource="#LightPuzzle"/>
+  <rdf:type rdf:resource="#ShadowPathPuzzle"/>
+  <assistedBy rdf:resource="#AIRIS_agent"/>
+  <usesAlgorithm rdf:resource="#alg_AStar"/>
+  <hasSymbol rdf:resource="#era3_pharaohs_secret_S1"/>
+  <hasSymbol rdf:resource="#era3_pharaohs_secret_S2"/>
+  <hasSymbol rdf:resource="#era3_pharaohs_secret_S3"/>
+  <hasMirrorCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasMirrorCount>
+  <hasSymbolCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasSymbolCount>
+  <hasEstimatedStateSpace rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">512</hasEstimatedStateSpace>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_exit">
+  <rdf:type rdf:resource="#ExitDoor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_light">
+  <rdf:type rdf:resource="#LightSource"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_M1">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_M2">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_M3">
+  <rdf:type rdf:resource="#Mirror"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_2_1">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_2_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_2_4">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_3_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_4_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_4_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_5_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_7_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_8_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_8_6">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_9_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_10_1">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_10_3">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_pillar_10_4">
+  <rdf:type rdf:resource="#Pillar"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_S1">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_S2">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#era3_pharaohs_secret_S3">
+  <rdf:type rdf:resource="#Symbol"/>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#PuzzleRoom"/>
+    <rdf:Description rdf:about="#MainHall"/>
+    <rdf:Description rdf:about="#SecretRoom"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

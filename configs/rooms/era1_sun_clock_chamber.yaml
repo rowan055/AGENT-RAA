@@ -1,0 +1,54 @@
+id: era1_sun_clock_chamber
+name: The Sun Clock Chamber
+era: 1
+kind: room
+theme: sandstone
+algorithm: BFS
+setpiece: sun_dial
+description: >-
+  A round room with the sun dial raised in the middle. The gnomon throws the only straight
+  line in the room; everything else is shadow.
+objective: >-
+  Light both scarabs, then let one unbroken shadow path reach the door.
+map: |
+  ###########
+  ###.....###
+  ##.......##
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  #.........#
+  ##.......##
+  ###.....###
+  ###########
+height: |
+  00000000000
+  00000000000
+  00000000000
+  00001110000
+  00011111000
+  00011111000
+  00011111000
+  00001110000
+  00000000000
+  00000000000
+  00000000000
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [7, 5], orientation: 0}
+  - {id: M2, cell: [7, 9], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 5]}
+  - {id: S2, cell: [7, 1]}
+shadow_origin: [2, 7]
+exit: [8, 3]
+spawn: [5, 5]
+spawn_facing: north
+required_symbols: 2
+camera:
+  yaw: 0.0
+  pitch: 30.0
+  distance: 7.9

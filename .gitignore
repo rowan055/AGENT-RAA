@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.owl-libs/
+*.gguf
+local_ai/runtime/
+Panda3D-*/
+agentraa_shots/
+*.log
+save*.json
+settings.json
+docs/selftest*.txt

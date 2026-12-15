@@ -1,0 +1,55 @@
+id: era2_hexagonal_chamber
+name: The Hexagonal Chamber
+era: 2
+kind: room
+theme: marble
+algorithm: A*
+setpiece: hex_plan
+description: >-
+  Six walls, six corners, and no square angle to bounce the beam off. The hexagon is the
+  first room where the light has to be aimed, not just turned.
+objective: >-
+  Light all three scarabs, then let one unbroken shadow path reach the door.
+map: |
+  #############
+  #####...#####
+  ####.....####
+  ###.......###
+  ##.........##
+  #...........#
+  ##.........##
+  ###.......###
+  ####.....####
+  #####...#####
+  #############
+height: |
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+  0000000000000
+light:
+  cell: [0, 5]
+  direction: east
+mirrors:
+  - {id: M1, cell: [9, 5], orientation: 0}
+  - {id: M2, cell: [9, 7], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 5]}
+  - {id: S2, cell: [4, 5]}
+  - {id: S3, cell: [8, 5]}
+shadow_origin: [5, 9]
+exit: [6, 1]
+spawn: [6, 5]
+spawn_facing: north
+required_symbols: 3
+camera:
+  yaw: 90.0
+  pitch: 30.0
+  distance: 7.9

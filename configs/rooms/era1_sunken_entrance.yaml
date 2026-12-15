@@ -1,0 +1,54 @@
+id: era1_sunken_entrance
+name: The Sunken Entrance
+era: 1
+kind: room
+theme: sandstone
+algorithm: BFS
+setpiece: descent
+description: >-
+  A stair leads down out of the entrance passage into the first chamber. The light is what
+  blocks the shadow: a beam that lights a scarab can also cut the path to the door.
+objective: >-
+  Light both scarabs, then let one unbroken shadow path reach the door.
+map: |
+  #########
+  ###...###
+  ###...###
+  ###...###
+  #.......#
+  #.......#
+  #.......#
+  #.......#
+  #.......#
+  #.......#
+  #########
+height: |
+  000000000
+  000111000
+  000111000
+  000000000
+  000000000
+  000000000
+  000000000
+  000000000
+  000000000
+  000000000
+  000000000
+light:
+  cell: [0, 6]
+  direction: east
+mirrors:
+  - {id: M1, cell: [6, 6], orientation: 0}
+  - {id: M2, cell: [6, 7], orientation: 0}
+symbols:
+  - {id: S1, cell: [1, 6]}
+  - {id: S2, cell: [6, 9]}
+shadow_origin: [4, 5]
+exit: [7, 9]
+spawn: [3, 5]
+spawn_facing: south
+required_symbols: 2
+camera:
+  yaw: 180.0
+  pitch: 30.0
+  distance: 7.9

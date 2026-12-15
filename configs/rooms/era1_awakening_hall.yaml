@@ -1,0 +1,37 @@
+id: era1_awakening_hall
+name: The Awakening Hall
+era: 1
+kind: hall
+theme: sandstone
+algorithm: BFS
+description: >-
+  Sandstone, warm daylight and a single axis: one dominant entrance, a
+  colonnade, and five doors that are readable from the centre of the hall.
+objective: Five doors, five rooms. Walk to a door and press E to enter.
+map: |
+  #################
+  #...............#
+  #...............#
+  #...............#
+  #...x...x...x...#
+  #...............#
+  #...............#
+  #...............#
+  #...x...x...x...#
+  #...............#
+  #...............#
+  #...............#
+  #################
+light:
+  cell: [0, 6]
+  direction: east
+shadow_origin: [1, 1]
+exit: [8, 6]
+spawn: [8, 5]
+spawn_facing: north
+doors:
+  - {room: era1_sunken_entrance, cell: [2, 11], facing: north}
+  - {room: era1_rotating_obelisks, cell: [5, 11], facing: north}
+  - {room: era1_sun_clock_chamber, cell: [8, 11], facing: north}
+  - {room: era1_guardian_statues, cell: [11, 11], facing: north}
+  - {room: era1_first_light_vault, cell: [14, 11], facing: north}
