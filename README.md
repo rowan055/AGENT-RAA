@@ -1,5 +1,15 @@
 # AGENT-RAA: Shadows of AI
 
+## Team and attribution
+
+Team: Rowan Mahmoud, Merhan Medhat, Rewan Hany, and Hanaa Abu El-Saoud.
+
+- Original repository: [Merhan Medhat's AGENT-RAA](https://github.com/merhanmedhat2006-max/AGENT-RAA)
+- Rowan's contribution: I contributed to several parts of the project.
+
+> The packaged local Qwen model is not included in this source copy.
+
+
 لعبة مغامرات وألغاز في ثلاثة عصور. بتلعب بولد صغير بيستكشف معبد مدفون مع القطة الذكية
 A.I.R.I.S. وبيحل ألغاز النور والظل والمرايات.
 
